@@ -1,4 +1,4 @@
-# Copyright 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+# Copyright 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -28,9 +28,7 @@ RUN DEBIAN_FRONTEND=noninteractive \
 
 RUN wget https://bootstrap.pypa.io/get-pip.py
 RUN python3 get-pip.py
-RUN python3 -m pip install --upgrade setuptools
-RUN python3 -m pip install --upgrade pip
-RUN python3 -m pip install --upgrade build
+RUN python3 -m pip install --upgrade pip setuptools packaging build
 RUN rm -f get-pip.py
 COPY requirements.txt /
 RUN python3 -m venv env
@@ -38,7 +36,6 @@ RUN mkdir /gen_vhost/
 COPY gen_vhost /gen_vhost/
 COPY pyproject.toml /
 COPY MANIFEST.in /
-COPY setup.py /
 COPY README.md /
 COPY LICENSE /
 RUN mkdir /tests/
@@ -48,7 +45,6 @@ RUN rm -f requirements.txt
 RUN python3 -m build --no-isolation --wheel
 RUN pip3 install /dist/gen_vhost-*-py3-none-any.whl
 RUN rm -rf /gen_vhost/
-RUN rm -f setup.py
 RUN rm -f README.md
 RUN rm -f pyproject.toml
 RUN rm -f MANIFEST.in

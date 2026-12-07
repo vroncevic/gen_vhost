@@ -56,3 +56,8 @@ class TestGenVhostCommand(unittest.TestCase):
         definition = GenVhostCommandDefinition()
         executor = GenVhostCommandExecutor(definition)
         self.assertTrue(isinstance(str(executor), str))
+
+    def test_executor_get_definition(self) -> None:
+        definition = GenVhostCommandDefinition()
+        executor = GenVhostCommandExecutor(definition)
+        self.assertEqual(executor.get_definition(), definition)

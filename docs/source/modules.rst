@@ -5,4 +5,3 @@ gen_vhost
    :maxdepth: 4
 
    gen_vhost
-   main

@@ -32,4 +32,4 @@ class TestGenVhostBundleFactory(unittest.TestCase):
             GenVhostBundleFactory.create_bundle(options)
 
     def test_get_version(self) -> None:
-        self.assertEqual(GenVhostBundleFactory.get_version(), '1.1.8')
+        self.assertEqual(GenVhostBundleFactory.get_version(), '1.1.9')
