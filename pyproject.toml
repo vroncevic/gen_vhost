@@ -1,3 +1,55 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "gen_vhost"
+version = "1.1.9"
+description = "VirtualHost generator"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "VH",
+    "VirtualHost",
+    "project",
+    "Apache",
+    "Unix",
+    "Linux",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/gen_vhost/"
+Repository = "https://github.com/vroncevic/gen_vhost"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["gen_vhost*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+gen_vhost = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+gen_vhost = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

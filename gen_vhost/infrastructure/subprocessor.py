@@ -4,7 +4,7 @@
 Module
     subprocessor.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_vhost is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -36,10 +36,10 @@ from ats_utilities.utils.reflection import to_str
 from gen_vhost.core.model.project_setup import ProjectSetup
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_vhost'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_vhost'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_vhost/blob/dev/LICENSE'
-__version__ = '1.1.8'
+__version__ = '1.1.9'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -84,7 +84,7 @@ class SubProcessor:
         istype(generator, IGeneratorManager, ctx, msg_generator_istype)
 
         self._generator = generator
-        self._logger = generator.get_context().logger
+        self._logger = generator.get_bundle().context_bundle.logger
 
     def run(self, *, params: ProjectSetup) -> Mapping[str, object]:
         '''
@@ -101,17 +101,12 @@ class SubProcessor:
             filename_param = vhost_config.get('filename', 'vhost_config.conf')
             output_dir: str = dirname(filename_param) or './'
             filename: str = basename(filename_param)
-            vhost_type: str = vhost_config.get('type', 'static')
-
-            scheme: str = f'{current_dir}/{self._scheme}'
-            templates: str = f'{current_dir}/{self._templates}'
-
             success = self._generator.generate(
                 data=GeneratorData(
-                    archive_path=templates,
+                    archive_path=f'{current_dir}/{self._templates}',
                     target_dir=output_dir,
-                    template_key=vhost_type,
-                    scheme=scheme,
+                    template_key=vhost_config.get('type', 'static'),
+                    scheme=f'{current_dir}/{self._scheme}',
                     template_values={
                         'PORTS': vhost_config.get('ports'),
                         'ROOT_DOC': vhost_config.get('www_root'),
@@ -128,7 +123,7 @@ class SubProcessor:
             if success:
                 self._logger.write_log(INFO, '    Generated files:',)
 
-                for root, dirs, files in walk(output_dir):
+                for root, _, files in walk(output_dir):
                     for file in files:
                         rel_dir = relpath(root, output_dir)
 

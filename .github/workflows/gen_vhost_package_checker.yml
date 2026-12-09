@@ -5,13 +5,13 @@ on:
     paths:
       - 'gen_vhost/**'
       - 'tests/**'
-      - 'setup.py'
+      - 'pyproject.toml'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'gen_vhost/**'
       - 'tests/**'
-      - 'setup.py'
+      - 'pyproject.toml'
 jobs:
   build:
     runs-on: ubuntu-latest
